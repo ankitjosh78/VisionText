@@ -1,0 +1,43 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: visiontext-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    networks:
+      - visiontext-network
+    restart: unless-stopped
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: visiontext-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./static:/app/static
+      - huggingface_cache:/root/.cache/huggingface
+    environment:
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - COLLECTION_NAME=images
+      - EMBEDDING_DIM=768
+      - HF_TOKEN=${HF_TOKEN}
+    depends_on:
+      qdrant:
+        condition: service_started
+    networks:
+      - visiontext-network
+    restart: unless-stopped
+
+networks:
+  visiontext-network:
+    driver: bridge
+
+volumes:
+  qdrant_storage:
+  huggingface_cache:

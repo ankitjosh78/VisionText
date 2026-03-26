@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionText - Image Search</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 VisionText</h1>
+            <p class="subtitle">AI-Powered Multi-Modal Image Search</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section card">
+                <h2>📤 Upload Images</h2>
+                
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="single">Single Image</button>
+                    <button class="tab-btn" data-tab="batch">Multiple Images</button>
+                </div>
+
+                <!-- Single Upload Tab -->
+                <div class="tab-content active" id="single-tab">
+                    <div class="upload-area" id="single-drop-zone">
+                        <input type="file" id="single-file-input" accept="image/*" hidden>
+                        <div class="upload-icon">📁</div>
+                        <p>Click to select or drag & drop an image</p>
+                        <p class="file-types">Supported: JPG, PNG, GIF, WebP</p>
+                    </div>
+                    
+                    <div class="tag-input-section">
+                        <label for="single-tags">Tags (comma-separated):</label>
+                        <input type="text" id="single-tags" placeholder="e.g., cat, outdoor, sunset">
+                    </div>
+
+                    <div class="preview-section" id="single-preview"></div>
+                    <button class="btn btn-primary" id="single-upload-btn" disabled>Upload Image</button>
+                </div>
+
+                <!-- Batch Upload Tab -->
+                <div class="tab-content" id="batch-tab">
+                    <div class="upload-area" id="batch-drop-zone">
+                        <input type="file" id="batch-file-input" accept="image/*" multiple hidden>
+                        <div class="upload-icon">📁</div>
+                        <p>Click to select or drag & drop multiple images</p>
+                        <p class="file-types">Supported: JPG, PNG, GIF, WebP</p>
+                    </div>
+                    
+                    <div class="tag-input-section">
+                        <label for="batch-tags">Default Tags (comma-separated, optional):</label>
+                        <input type="text" id="batch-tags" placeholder="e.g., vacation, 2024">
+                    </div>
+
+                    <div class="preview-section" id="batch-preview"></div>
+                    <button class="btn btn-primary" id="batch-upload-btn" disabled>Upload Images</button>
+                </div>
+
+                <div class="upload-status" id="upload-status"></div>
+            </section>
+
+            <!-- Search Section -->
+            <section class="search-section card">
+                <h2>🔎 Search Images</h2>
+                
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="text-search">Text Search</button>
+                    <button class="tab-btn" data-tab="image-search">Image Search</button>
+                </div>
+
+                <!-- Text Search Tab -->
+                <div class="tab-content active" id="text-search-tab">
+                    <div class="search-input-group">
+                        <input type="text" id="text-query" placeholder="Describe what you're looking for...">
+                        <input type="number" id="text-top-k" value="5" min="1" max="20" placeholder="Results">
+                        <button class="btn btn-search" id="text-search-btn">Search</button>
+                    </div>
+                </div>
+
+                <!-- Image Search Tab -->
+                <div class="tab-content" id="image-search-tab">
+                    <div class="upload-area small" id="search-drop-zone">
+                        <input type="file" id="search-file-input" accept="image/*" hidden>
+                        <div class="upload-icon">🖼️</div>
+                        <p>Upload an image to find similar ones</p>
+                    </div>
+                    <div class="preview-section" id="search-preview"></div>
+                    <div class="tag-input-section">
+                        <label for="image-search-tags">Filter by tags (optional, comma-separated):</label>
+                        <input type="text" id="image-search-tags" placeholder="e.g., cat, outdoor">
+                    </div>
+                    <div class="search-input-group">
+                        <input type="number" id="image-top-k" value="5" min="1" max="20" placeholder="Results">
+                        <button class="btn btn-search" id="image-search-btn" disabled>Search</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section card">
+                <h2>📊 Search Results</h2>
+                <div id="results-container" class="results-grid">
+                    <div class="no-results">
+                        <p>No search results yet. Upload images and start searching!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section card">
+                <h2>📈 Statistics</h2>
+                <div class="stats-grid" id="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-images">-</div>
+                        <div class="stat-label">Total Images</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">768</div>
+                        <div class="stat-label">Embedding Dim</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" id="refresh-stats-btn">Refresh Stats</button>
+            </section>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
